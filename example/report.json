@@ -1,0 +1,420 @@
+{
+  "created": "2026-12-19T19:45:33+03:00",
+  "summary": {
+    "unique_ips": 11,
+    "threats": 10,
+    "by_risk": {
+      "низкий": 2,
+      "средний": 4,
+      "высокий": 3,
+      "критический": 1
+    },
+    "high_cvss_count": 4,
+    "watchlist_high": 1,
+    "scores_by_source": {
+      "vulners_api": 5
+    },
+    "vt_by_source": {
+      "demo": 10
+    }
+  },
+  "suricata": {
+    "status": "ok",
+    "accepted": 81,
+    "ignored": 1,
+    "invalid": 0,
+    "alert": 24,
+    "dns": 57,
+    "dns_unknown": 0
+  },
+  "settings": {
+    "window_seconds": 60,
+    "dns_threshold": 10,
+    "cvss_threshold": 7.0,
+    "risk_thresholds": [
+      20,
+      45,
+      75
+    ]
+  },
+  "offline": false,
+  "include_unknown_dns": false,
+  "vulnerabilities": {
+    "CVE-2021-41773": {
+      "score": 9.8,
+      "source": "vulners_api",
+      "api_error": null,
+      "high_cvss": true
+    },
+    "CVE-2021-44228": {
+      "score": 10.0,
+      "source": "vulners_api",
+      "api_error": null,
+      "high_cvss": true
+    },
+    "CVE-2021-45046": {
+      "score": 9.0,
+      "source": "vulners_api",
+      "api_error": null,
+      "high_cvss": true
+    },
+    "CVE-2021-45105": {
+      "score": 5.9,
+      "source": "vulners_api",
+      "api_error": null,
+      "high_cvss": false
+    },
+    "CVE-2023-44487": {
+      "score": 7.5,
+      "source": "vulners_api",
+      "api_error": null,
+      "high_cvss": true
+    }
+  },
+  "watchlist": {
+    "CVE-2014-0160": {
+      "score": 7.5,
+      "source": "vulners_api",
+      "api_error": null,
+      "high_cvss": true
+    }
+  },
+  "threats": [
+    {
+      "ip": "203.0.113.42",
+      "alerts": 6,
+      "severity": 1,
+      "dns_total": 9,
+      "dns_unknown": 0,
+      "dns_peak": 9,
+      "cves": [
+        "CVE-2021-44228",
+        "CVE-2021-45046"
+      ],
+      "cvss_max": 10.0,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 9
+      },
+      "reasons": [
+        "Срабатывание Suricata",
+        "Высокий CVSS",
+        "Учебная оценка VT"
+      ],
+      "points": {
+        "cvss": 30.0,
+        "vt": 27,
+        "severity": 20,
+        "alerts": 10,
+        "dns": 9.0
+      },
+      "risk_score": 96.0,
+      "risk_level": "критический",
+      "actions": [
+        "logged",
+        "block_simulated",
+        "console_warning",
+        "telegram_simulated"
+      ]
+    },
+    {
+      "ip": "198.51.100.27",
+      "alerts": 4,
+      "severity": 1,
+      "dns_total": 2,
+      "dns_unknown": 0,
+      "dns_peak": 2,
+      "cves": [
+        "CVE-2021-41773"
+      ],
+      "cvss_max": 9.8,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 3
+      },
+      "reasons": [
+        "Срабатывание Suricata",
+        "Высокий CVSS",
+        "Учебная оценка VT"
+      ],
+      "points": {
+        "cvss": 29.4,
+        "vt": 9,
+        "severity": 20,
+        "alerts": 8,
+        "dns": 2.0
+      },
+      "risk_score": 68.4,
+      "risk_level": "высокий",
+      "actions": [
+        "logged",
+        "console_warning",
+        "telegram_simulated"
+      ]
+    },
+    {
+      "ip": "203.0.113.64",
+      "alerts": 2,
+      "severity": 1,
+      "dns_total": 0,
+      "dns_unknown": 0,
+      "dns_peak": 0,
+      "cves": [
+        "CVE-2021-44228"
+      ],
+      "cvss_max": 10.0,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 4
+      },
+      "reasons": [
+        "Срабатывание Suricata",
+        "Высокий CVSS",
+        "Учебная оценка VT"
+      ],
+      "points": {
+        "cvss": 30.0,
+        "vt": 12,
+        "severity": 20,
+        "alerts": 4,
+        "dns": 0.0
+      },
+      "risk_score": 66.0,
+      "risk_level": "высокий",
+      "actions": [
+        "logged",
+        "console_warning",
+        "telegram_simulated"
+      ]
+    },
+    {
+      "ip": "192.0.2.18",
+      "alerts": 3,
+      "severity": 2,
+      "dns_total": 6,
+      "dns_unknown": 0,
+      "dns_peak": 6,
+      "cves": [
+        "CVE-2023-44487"
+      ],
+      "cvss_max": 7.5,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 1
+      },
+      "reasons": [
+        "Срабатывание Suricata",
+        "Высокий CVSS",
+        "Учебная оценка VT"
+      ],
+      "points": {
+        "cvss": 22.5,
+        "vt": 3,
+        "severity": 10,
+        "alerts": 6,
+        "dns": 6.0
+      },
+      "risk_score": 47.5,
+      "risk_level": "высокий",
+      "actions": [
+        "logged",
+        "console_warning",
+        "telegram_simulated"
+      ]
+    },
+    {
+      "ip": "198.51.100.58",
+      "alerts": 2,
+      "severity": 2,
+      "dns_total": 5,
+      "dns_unknown": 0,
+      "dns_peak": 5,
+      "cves": [
+        "CVE-2021-45105"
+      ],
+      "cvss_max": 5.9,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 1
+      },
+      "reasons": [
+        "Срабатывание Suricata",
+        "Учебная оценка VT"
+      ],
+      "points": {
+        "cvss": 17.7,
+        "vt": 3,
+        "severity": 10,
+        "alerts": 4,
+        "dns": 5.0
+      },
+      "risk_score": 39.7,
+      "risk_level": "средний",
+      "actions": [
+        "logged",
+        "console_warning"
+      ]
+    },
+    {
+      "ip": "198.51.100.96",
+      "alerts": 4,
+      "severity": 1,
+      "dns_total": 3,
+      "dns_unknown": 0,
+      "dns_peak": 3,
+      "cves": [],
+      "cvss_max": null,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 0
+      },
+      "reasons": [
+        "Срабатывание Suricata"
+      ],
+      "points": {
+        "cvss": 0,
+        "vt": 0,
+        "severity": 20,
+        "alerts": 8,
+        "dns": 3.0
+      },
+      "risk_score": 31.0,
+      "risk_level": "средний",
+      "actions": [
+        "logged",
+        "console_warning"
+      ]
+    },
+    {
+      "ip": "192.0.2.73",
+      "alerts": 1,
+      "severity": 2,
+      "dns_total": 1,
+      "dns_unknown": 0,
+      "dns_peak": 1,
+      "cves": [
+        "CVE-2021-45105"
+      ],
+      "cvss_max": 5.9,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 0
+      },
+      "reasons": [
+        "Срабатывание Suricata"
+      ],
+      "points": {
+        "cvss": 17.7,
+        "vt": 0,
+        "severity": 10,
+        "alerts": 2,
+        "dns": 1.0
+      },
+      "risk_score": 30.7,
+      "risk_level": "средний",
+      "actions": [
+        "logged",
+        "console_warning"
+      ]
+    },
+    {
+      "ip": "203.0.113.88",
+      "alerts": 0,
+      "severity": null,
+      "dns_total": 16,
+      "dns_unknown": 0,
+      "dns_peak": 16,
+      "cves": [],
+      "cvss_max": null,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 4
+      },
+      "reasons": [
+        "Высокая DNS-активность",
+        "Учебная оценка VT"
+      ],
+      "points": {
+        "cvss": 0,
+        "vt": 12,
+        "severity": 0,
+        "alerts": 0,
+        "dns": 10
+      },
+      "risk_score": 22,
+      "risk_level": "средний",
+      "actions": [
+        "logged",
+        "console_warning"
+      ]
+    },
+    {
+      "ip": "198.51.100.95",
+      "alerts": 1,
+      "severity": 3,
+      "dns_total": 3,
+      "dns_unknown": 0,
+      "dns_peak": 3,
+      "cves": [],
+      "cvss_max": null,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 0
+      },
+      "reasons": [
+        "Срабатывание Suricata"
+      ],
+      "points": {
+        "cvss": 0,
+        "vt": 0,
+        "severity": 5,
+        "alerts": 2,
+        "dns": 3.0
+      },
+      "risk_score": 10.0,
+      "risk_level": "низкий",
+      "actions": [
+        "logged"
+      ]
+    },
+    {
+      "ip": "192.0.2.104",
+      "alerts": 1,
+      "severity": 3,
+      "dns_total": 0,
+      "dns_unknown": 0,
+      "dns_peak": 0,
+      "cves": [],
+      "cvss_max": null,
+      "missing_cves": [],
+      "virustotal": {
+        "source": "demo",
+        "malicious": 0
+      },
+      "reasons": [
+        "Срабатывание Suricata"
+      ],
+      "points": {
+        "cvss": 0,
+        "vt": 0,
+        "severity": 5,
+        "alerts": 2,
+        "dns": 0.0
+      },
+      "risk_score": 7.0,
+      "risk_level": "низкий",
+      "actions": [
+        "logged"
+      ]
+    }
+  ]
+}

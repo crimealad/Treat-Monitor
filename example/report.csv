@@ -1,0 +1,11 @@
+﻿ip;alerts;severity;dns_total;dns_unknown;dns_peak;cves;cvss_max;vt_malicious;vt_source;risk_score;risk_level;actions
+203.0.113.42;6;1;9;0;9;CVE-2021-44228, CVE-2021-45046;10.0;9;demo;96.0;критический;logged, block_simulated, console_warning, telegram_simulated
+198.51.100.27;4;1;2;0;2;CVE-2021-41773;9.8;3;demo;68.4;высокий;logged, console_warning, telegram_simulated
+203.0.113.64;2;1;0;0;0;CVE-2021-44228;10.0;4;demo;66.0;высокий;logged, console_warning, telegram_simulated
+192.0.2.18;3;2;6;0;6;CVE-2023-44487;7.5;1;demo;47.5;высокий;logged, console_warning, telegram_simulated
+198.51.100.58;2;2;5;0;5;CVE-2021-45105;5.9;1;demo;39.7;средний;logged, console_warning
+198.51.100.96;4;1;3;0;3;;;0;demo;31.0;средний;logged, console_warning
+192.0.2.73;1;2;1;0;1;CVE-2021-45105;5.9;0;demo;30.7;средний;logged, console_warning
+203.0.113.88;0;;16;0;16;;;4;demo;22;средний;logged, console_warning
+198.51.100.95;1;3;3;0;3;;;0;demo;10.0;низкий;logged
+192.0.2.104;1;3;0;0;0;;;0;demo;7.0;низкий;logged

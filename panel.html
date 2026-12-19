@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мониторинг угроз · Отчёт</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#173044;background:#f3f6f7;font:15px/1.5 Arial,sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{max-width:1160px;padding:0 26px;margin:auto}
+header{background:#123044;color:white}
+header>div,nav,.tools,.brand,.split{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div,.split{justify-content:space-between}
+header>div{padding-block:19px}
+.brand{font-size:20px;font-weight:bold}
+time{font-size:14px;color:#c1d9e3}
+nav{gap:26px;border-bottom:1px solid #d6e0e5;margin-bottom:24px}
+button,input,select{font:inherit;color:inherit;cursor:pointer}
+button{border:none;background:none;padding:0}
+nav button{padding:16px 0 12px;border-bottom:3px solid transparent;color:#4f6979}
+nav button.active{border-color:#08786f;color:#00665d;font-weight:bold}
+h1,h2,p{margin:0}
+h1{font-size:25px;letter-spacing:-.6px}
+h2{font-size:19px}
+.note,small{font-size:14px;color:#536d7b}
+.note{margin:5px 0 16px}
+.box{background:white;border:1px solid #dae3e7;border-radius:12px;margin:14px 0 24px;overflow:hidden}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);padding:17px 0}
+.stat{padding:0 22px;color:#546a79;font-size:14px}
+.stat+.stat{border-left:1px solid #e1eaec}
+.stat b{display:block;color:#193548;font-size:29px;line-height:1.3}
+.stat:last-child b{color:#b33449}
+.split{padding:17px 21px}
+.tools{gap:10px}
+input,select{border:1px solid #cbd9df;border-radius:7px;background:white;padding:7px 10px;font-size:14px;min-width:0}
+input{cursor:text;width:200px}
+.scroll{overflow:auto}
+table{width:100%;border-spacing:0;border-collapse:collapse;white-space:nowrap;font-size:14px;text-align:left}
+th,td{padding:12px 17px;border-top:1px solid #e3eaed}
+th{font-size:13px;font-weight:normal;background:#f5f8fa;color:#4b6170}
+td:first-child,th:first-child{padding-left:21px}
+td:first-child{font-family:monospace;font-size:14px}
+tr:hover td{background:#f8fbfb}
+tbody button{color:#096d66;font-weight:bold;font-family:inherit}
+tbody button:hover{text-decoration:underline}
+.badge{padding:5px 10px;border-radius:6px;display:inline-block;font-size:13px;line-height:1.2;font-weight:bold}
+.низкий{color:#235b93;background:#e8f1fb}
+.средний{color:#09675d;background:#dcf4ee}
+.высокий{color:#934905;background:#fff0d6}
+.критический{color:#aa2842;background:#fde4e7}
+.track{width:82px;height:7px;display:inline-block;border-radius:5px;background:#edf1f3;overflow:hidden;vertical-align:middle;margin-left:10px}
+.fill{display:block;height:100%;background:#337b88}
+.score{display:inline-block;min-width:32px;font-weight:bold}
+tr.detail td{background:#f3f9f8;font:14px/1.8 Arial,sans-serif;white-space:normal}
+.foot{border-top:1px solid #e3eaed;padding:13px 20px;font-size:13px;color:#4d6273}
+img{display:block;width:100%;height:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid .box{margin:0}
+main{padding-bottom:34px}
+@media(max-width:720px){
+ main,header>div{padding-inline:14px}
+ nav{gap:19px}nav button{font-size:14px}
+ .stats,.grid{grid-template-columns:1fr 1fr;row-gap:16px}
+ .stat{padding-inline:12px}.stat b{font-size:24px}
+ .grid{grid-template-columns:1fr}
+ #hosts th:nth-child(n+4),#hosts td:nth-child(n+4),.track{display:none}
+ #hosts table{white-space:normal;table-layout:fixed;font-size:13px}
+ #hosts td,#hosts th{padding:10px 6px;overflow-wrap:anywhere}
+ #hosts th:first-child{width:44%}#hosts th:nth-child(2){width:34%}
+ #hosts td:first-child{font-size:13px}.badge{font-size:12px;padding:4px 5px}
+ .split{padding:14px}input,select,.tools{width:100%}h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<header><div>
+  <div class="brand"><svg width="37" height="32" viewBox="0 0 37 32" aria-hidden="true"><path d="M1 17H9L14 4L22 28L27 12L30 17H36" fill="none" stroke="#62e0c3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Мониторинг угроз</div>
+  <time id="created"></time>
+</div></header>
+<main>
+<nav aria-label="Разделы отчёта">
+ <button class="active" data-page="hosts">IP-адреса</button>
+ <button data-page="graphs">Графики</button>
+ <button data-page="cves">Проверка CVE</button>
+</nav>
+<section id="hosts">
+ <h1>Сводка по журналу Suricata</h1>
+ <p class="note" id="mode"></p>
+ <div class="box stats" id="numbers"></div>
+ <div class="box">
+  <div class="split">
+   <h2>Адреса для проверки</h2>
+   <div class="tools">
+    <input type="search" id="search" aria-label="Поиск по IP или CVE" placeholder="Поиск по IP или CVE">
+    <select id="level" aria-label="Уровень риска">
+     <option value="">Все уровни риска</option><option>Критический</option><option>Высокий</option><option>Средний</option><option>Низкий</option>
+    </select>
+   </div>
+  </div>
+  <div class="scroll"><table>
+   <thead><tr><th>Источник</th><th>Уровень</th><th>Риск из 100</th><th>Срабатывания</th><th id="dnsTitle">Пик DNS</th><th>CVSS</th><th>Детекты VT</th></tr></thead>
+   <tbody id="rows"></tbody>
+  </table></div>
+  <div class="foot" id="shown" aria-live="polite"></div>
+ </div>
+ <p class="note" id="dnsNote"></p>
+</section>
+<section id="graphs" hidden>
+ <h1>Графики анализа</h1>
+ <p class="note">Каждый IP учитывается один раз. Вклад факторов показан в баллах.</p>
+ <div class="grid">
+  <div class="box"><img alt="Пять IP с наибольшим риском" src="data:image/png;base64,{{top_ips}}"></div>
+  <div class="box"><img alt="Распределение риска" src="data:image/png;base64,{{risk_levels}}"></div>
+ </div>
+ <div class="box" style="max-width:760px;margin:18px auto"><img alt="Оценки CVSS" src="data:image/png;base64,{{cvss}}"></div>
+</section>
+<section id="cves" hidden>
+ <h1>Проверка CVE</h1>
+ <p class="note" id="threshold"></p>
+ <h2>Упомянуты в журнале</h2><div class="box scroll" id="events"></div>
+ <h2>Список наблюдения</h2>
+ <p class="note">Эти номера заданы в настройках. Их оценка влияет на риск IP только при совпадении с событием.</p>
+ <div class="box scroll" id="watch"></div>
+</section>
+</main>
+<script type="application/json" id="report">{{report}}</script>
+<script>
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("report").textContent);
+const info = data.summary, log = data.suricata;
+const num = n => n == null ? "—" : n.toLocaleString("ru-RU");
+const title = s => s[0].toUpperCase()+s.slice(1);
+function add(parent,tag,text) {
+  const item=document.createElement(tag);
+  item.textContent=text;
+  parent.append(item);
+  return item;
+}
+el("created").textContent="Отчёт от "+new Date(data.created).toLocaleString("ru-RU");
+const vtNames={api:"VirusTotal API",demo:"учебные данные",off:"отключено",non_public:"непубличный IP",paused:"лимит или пауза",unavailable:"нет данных"};
+const actions={logged:"журнал",console_warning:"консоль",block_simulated:"имитация блокировки",
+ telegram_simulated:"имитация Telegram",telegram_sent:"отправлено в Telegram",telegram_failed:"ошибка Telegram"};
+let modes=[];
+if (info.scores_by_source.vulners_api) modes.push("Vulners API");
+if (info.scores_by_source.vulners_snapshot) modes.push("Локальная копия Vulners");
+if (info.scores_by_source.unavailable) modes.push("Часть оценок CVSS недоступна");
+if (info.vt_by_source.demo) modes.push("VirusTotal — учебные данные");
+if (info.vt_by_source.api) modes.push("VirusTotal API");
+if (info.vt_by_source.off) modes.push("Проверка IP в VirusTotal отключена");
+if (log.status!=="ok") modes.push("Проверьте журнал и сообщения об ошибках");
+el("mode").textContent=modes.join("   ·   ");
+for (const [label,n] of [["Принято событий",log.accepted],["Всего IP",info.unique_ips],
+    ["Требуют проверки",info.threats],["Критический риск",info.by_risk["критический"]]]) {
+  const box=add(el("numbers"),"div",label);
+  box.className="stat";add(box,"b",num(n));
+}
+el("dnsTitle").textContent="Пик DNS за "+data.settings.window_seconds+" с";
+el("dnsNote").textContent="DNS-запросов — "+log.dns+". Без направления — "+log.dns_unknown+
+  (data.include_unknown_dns?" (включены в пик).":" (вне расчёта пика).")+" Пропущено строк с ошибками — "+log.invalid+".";
+function render(){
+  const query=el("search").value.toLowerCase().trim();
+  const level=el("level").value.toLowerCase();
+  el("rows").replaceChildren();
+  let count=0;
+  for (const item of data.threats) {
+    if (level && level!==item.risk_level) continue;
+    if (![item.ip,...item.cves].some(x=>x.toLowerCase().includes(query))) continue;
+    count++;
+    const tr=el("rows").insertRow();
+    const button=add(tr.insertCell(),"button","▸ "+item.ip);
+    button.setAttribute("aria-expanded","false");
+    add(tr.insertCell(),"span",title(item.risk_level)).className="badge "+item.risk_level;
+    const score=tr.insertCell();
+    add(score,"span",num(item.risk_score)).className="score";
+    const track=add(score,"span","");track.className="track";
+    const fill=add(track,"span","");fill.className="fill";fill.style.width=item.risk_score+"%";
+    for (const n of [item.alerts,item.dns_peak,item.cvss_max,item.virustotal.malicious]) tr.insertCell().textContent=num(n);
+    const details=el("rows").insertRow();
+    details.hidden=true;details.className="detail";
+    const cell=details.insertCell();cell.colSpan=7;
+    const p=item.points;
+    add(cell,"b",item.reasons.join(" · "));
+    add(cell,"div","Срабатывания — "+item.alerts+" · Пик DNS — "+item.dns_peak+" · CVSS — "+num(item.cvss_max)+" · Детекты VT — "+num(item.virustotal.malicious));
+    add(cell,"div","Баллы за CVSS — "+num(p.cvss)+", VirusTotal — "+p.vt+", приоритет — "+p.severity+
+        ", срабатывания — "+p.alerts+", DNS — "+num(p.dns)+". Всего "+num(item.risk_score)+".");
+    add(cell,"div","CVE — "+(item.cves.join(", ")||"нет")+" · Приоритет Suricata — "+num(item.severity)+
+        " · VirusTotal — "+vtNames[item.virustotal.source]+" · DNS без направления — "+item.dns_unknown);
+    add(cell,"div","Действия — "+item.actions.map(a=>actions[a]).join(", "));
+    button.onclick=()=>{
+      details.hidden=!details.hidden;
+      button.setAttribute("aria-expanded",String(!details.hidden));
+      button.textContent=(details.hidden?"▸ ":"▾ ")+item.ip;
+    };
+  }
+  el("shown").textContent=count?"Показано "+count+" из "+info.threats+". Нажмите на IP, чтобы посмотреть расчёт и действия.":"Нет подходящих адресов.";
+}
+function cveTable(id,values){
+  const table=add(el(id),"table","");
+  const row=table.insertRow();
+  for(const name of ["Номер CVE","CVSS","Порог достигнут","Источник"]) add(row,"th",name);
+  for(const [key,v] of Object.entries(values)){
+    const tr=table.insertRow();
+    const source={vulners_api:"Vulners API",vulners_snapshot:"Локальная копия",unavailable:"Нет данных"};
+    for(const text of [key,num(v.score),v.score==null?"—":v.high_cvss?"Да":"Нет",source[v.source]]) tr.insertCell().textContent=text;
+  }
+  if(!Object.keys(values).length) add(el(id),"div","Записей нет").className="foot";
+}
+el("threshold").textContent="Порог CVSS — "+num(data.settings.cvss_threshold)+". Номер CVE в событии сам по себе не подтверждает наличие уязвимости.";
+cveTable("events",data.vulnerabilities);
+cveTable("watch",data.watchlist);
+el("search").oninput=render;el("level").onchange=render;
+for (const button of document.querySelectorAll("nav button")) button.onclick=()=>{
+  for (const section of document.querySelectorAll("section")) section.hidden=section.id!==button.dataset.page;
+  for (const b of document.querySelectorAll("nav button")) b.classList.toggle("active",b===button);
+};
+render();
+</script>
+</body>
+</html>

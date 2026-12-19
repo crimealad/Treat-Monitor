@@ -1,0 +1,22 @@
+{
+  "log_file": "data/eve.json",
+  "snapshot": "data/vulners_sample.json",
+  "output_dir": "results",
+  "window_seconds": 60,
+  "dns_threshold": 10,
+  "cvss_threshold": 7.0,
+  "risk_thresholds": [
+    20,
+    45,
+    75
+  ],
+  "watchlist": [
+    "CVE-2014-0160"
+  ],
+  "timeout_seconds": 5,
+  "vulners_api_key": "",
+  "telegram_bot_token": "",
+  "telegram_chat_id": "",
+  "virustotal_api_key": "",
+  "vt_limit": 4
+}

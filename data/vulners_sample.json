@@ -1,0 +1,38 @@
+{
+  "CVE-2021-44228": {
+    "score": 10.0,
+    "version": "3.1",
+    "source": "nvd",
+    "url": "https://vulners.com/api/v3/search/id/?id=CVE-2021-44228"
+  },
+  "CVE-2021-45046": {
+    "score": 9.0,
+    "version": "3.1",
+    "source": "nvd",
+    "url": "https://vulners.com/api/v3/search/id/?id=CVE-2021-45046"
+  },
+  "CVE-2021-41773": {
+    "score": 9.8,
+    "version": "3.1",
+    "source": "nvd",
+    "url": "https://vulners.com/api/v3/search/id/?id=CVE-2021-41773"
+  },
+  "CVE-2023-44487": {
+    "score": 7.5,
+    "version": "3.1",
+    "source": "nvd",
+    "url": "https://vulners.com/api/v3/search/id/?id=CVE-2023-44487"
+  },
+  "CVE-2021-45105": {
+    "score": 5.9,
+    "version": "3.1",
+    "source": "nvd",
+    "url": "https://vulners.com/api/v3/search/id/?id=CVE-2021-45105"
+  },
+  "CVE-2014-0160": {
+    "score": 7.5,
+    "version": "3.1",
+    "source": "nvd",
+    "url": "https://vulners.com/api/v3/search/id/?id=CVE-2014-0160"
+  }
+}
